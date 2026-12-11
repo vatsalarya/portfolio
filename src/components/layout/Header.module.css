@@ -1,0 +1,73 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--header-height);
+  padding-inline: 1rem;
+  background: var(--bg);
+  box-shadow: 0 2px 8px var(--shadow-dark);
+  transition: background-color var(--duration) var(--ease);
+}
+
+.start {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.menuButton {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow-raised);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.menuButton[aria-expanded='true'] {
+  box-shadow: var(--shadow-inset);
+}
+
+.resume {
+  min-height: 2.75rem;
+  padding-block: 0.4rem;
+}
+
+.contact {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.contact a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 45rem) {
+  .header {
+    padding-inline: 1.5rem;
+  }
+
+  .contact {
+    display: flex;
+  }
+}

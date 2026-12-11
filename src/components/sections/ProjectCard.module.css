@@ -1,0 +1,32 @@
+.card {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  box-shadow: var(--shadow-raised);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.card:hover .image {
+  transform: scale(1.05);
+}
+
+/* The gradient keeps the caption readable over any screenshot. */
+.caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.5rem 1rem 0.9rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.8));
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+}

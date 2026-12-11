@@ -1,29 +1,39 @@
-import Topbar from "./components/topbar/Topbar";
-import Intro from "./components/intro/Intro"
-import Portfolio from "./components/portfolio/Portfolio"
-import Skills from "./components/skills/Skills"
-import Contact from "./components/contact/Contact"
-import SmallMenu from "./components/smallMenu/SmallMenu";
-import "./app.scss";
-import { useState } from "react";
-import Menu from "./components/menu/Menu";
+import { useCallback, useState } from 'react'
+import Header from './components/layout/Header'
+import SideNav from './components/layout/SideNav'
+import Intro from './components/sections/Intro'
+import Projects from './components/sections/Projects'
+import Skills from './components/sections/Skills'
+import Contact from './components/sections/Contact'
+import { useTheme } from './hooks/useTheme'
+import styles from './App.module.css'
 
-function App() {
-  const [menuOpen,setMenuOpen] = useState(false);
-  const [theme,setTheme] = useState(false);
+export default function App() {
+  const { theme, toggleTheme } = useTheme()
+  const [navOpen, setNavOpen] = useState(false)
+  const closeNav = useCallback(() => setNavOpen(false), [])
+  const toggleNav = useCallback(() => setNavOpen((open) => !open), [])
+
   return (
-    <div className="app" style={{backgroundColor: theme===true ? "#ebecf0" : "#131419"}}>
-     <Topbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} theme={theme} setTheme={setTheme}/>
-     <Menu menuOpen={menuOpen} setMenuOpen={setMenuOpen} theme={theme} setTheme={setTheme}/>
-     <SmallMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} theme={theme} setTheme={setTheme}/>
-     <div className="sections" style={{backgroundColor: theme===true ? "#ebecf0" : "#131419"}}s>
-       <Intro theme={theme} setTheme={setTheme}/>
-       <Portfolio theme={theme} setTheme={setTheme}/>
-       <Skills theme={theme} setTheme={setTheme}/>
-       <Contact theme={theme} setTheme={setTheme}/>
-     </div>
-    </div>
-  );
-}
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
 
-export default App;
+      <Header navOpen={navOpen} onToggleNav={toggleNav} />
+      <SideNav
+        open={navOpen}
+        onClose={closeNav}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+
+      <main id="main" className={styles.main}>
+        <Intro />
+        <Projects />
+        <Skills />
+        <Contact />
+      </main>
+    </>
+  )
+}

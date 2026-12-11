@@ -1,0 +1,6 @@
+.heading {
+  margin-bottom: 1.5rem;
+  color: var(--accent);
+  font: 400 clamp(2rem, 4vw, 2.75rem) / 1.2 var(--font-display);
+  text-align: center;
+}

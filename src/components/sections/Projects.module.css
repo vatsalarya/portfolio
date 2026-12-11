@@ -1,0 +1,51 @@
+.section {
+  min-height: 100svh;
+  padding: 4rem 1.5rem;
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.trigger {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow-raised);
+  font: 500 1rem/1.2 var(--font-body);
+  cursor: pointer;
+  transition:
+    box-shadow var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.trigger:hover {
+  color: var(--accent);
+}
+
+/* Radix sets data-state on the selected tab. */
+.trigger[data-state='active'] {
+  color: var(--accent);
+  box-shadow: var(--shadow-inset);
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.75rem;
+}
+
+.grid > li {
+  flex: 0 1 21rem;
+  min-width: 0;
+}

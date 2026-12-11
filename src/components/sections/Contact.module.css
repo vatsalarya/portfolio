@@ -1,0 +1,104 @@
+.section {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  min-height: 100svh;
+  padding: 4rem 1.5rem;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.illustration {
+  display: none;
+  justify-content: center;
+}
+
+.illustration img {
+  width: auto;
+  max-height: 80vh;
+}
+
+.card {
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  box-shadow: var(--shadow-raised);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field label {
+  color: var(--text-muted);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow-inset);
+  font: inherit;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.field textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.form > button {
+  align-self: center;
+  min-width: 12rem;
+}
+
+.status {
+  min-height: 1.6em;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.status[data-status='sent'] {
+  color: var(--success);
+}
+
+.status[data-status='error'] {
+  color: var(--highlight);
+}
+
+@media (min-width: 64rem) {
+  .section {
+    grid-template-columns: 1fr 1fr;
+    padding-inline: 3rem;
+  }
+
+  .illustration {
+    display: flex;
+  }
+
+  .card {
+    padding: 2.5rem;
+  }
+}

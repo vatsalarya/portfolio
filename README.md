@@ -1,70 +1,76 @@
-# Getting Started with Create React App
+# Vatsal Arya | Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal portfolio site built with React, Vite and CSS Modules.
 
-## Available Scripts
+## Getting started
 
-In the project directory, you can run:
+Requires Node.js 20.19 or newer.
 
-### `yarn start`
+```bash
+npm install
+npm run dev      # start the dev server
+npm run build    # production build into dist/
+npm run preview  # serve the production build locally
+npm run lint     # check the code with ESLint
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Project structure
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```
+src/
+  assets/          images imported by components
+  components/
+    layout/        Header, SideNav
+    sections/      Intro, Projects, Skills, Contact
+    ui/            Button, SectionHeading
+  data/            all site content (see below)
+  hooks/           useTheme, useTypewriter, usePrefersReducedMotion
+  styles/          tokens.css (design tokens), base.css (reset)
+public/assets/     Resume.pdf
+```
 
-### `yarn test`
+## Editing content
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Text and links live in `src/data/`, not in the components:
 
-### `yarn build`
+| File            | What it controls                                          |
+| --------------- | --------------------------------------------------------- |
+| `profile.js`    | name, intro text, rotating roles, email, phone, résumé path |
+| `projects.js`   | portfolio categories and project cards                    |
+| `skills.js`     | skill cards (`level` is 1 to 5)                           |
+| `navigation.js` | side menu links                                           |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+To replace the résumé, overwrite `public/assets/Resume.pdf`.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Theming
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Colours, shadows, radii and fonts are CSS variables in `src/styles/tokens.css`.
+The theme is switched with `data-theme="dark|light"` on `<html>`. The first visit
+follows the system preference, and the choice is remembered afterwards.
+Text colours meet WCAG AA contrast in both themes.
 
-### `yarn eject`
+## Contact form
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+The form needs somewhere to send messages. Two modes are supported:
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- **Default:** the visitor's email app opens with the message prefilled.
+- **Form backend:** copy `.env.example` to `.env` and set `VITE_CONTACT_ENDPOINT`
+  to a service URL such as a [Formspree](https://formspree.io) endpoint. Messages
+  are then sent as JSON and the visitor sees a confirmation.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Deployment
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+**GitHub Pages**
 
-## Learn More
+```bash
+npm run deploy   # builds, then publishes dist/ to the gh-pages branch
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+**Cloud Foundry / SAP BTP**
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm run build
+cf push          # uses manifest.yml, which serves dist/
+```
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `yarn build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The build uses relative asset paths, so the same output works in both places.

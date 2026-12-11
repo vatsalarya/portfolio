@@ -1,0 +1,60 @@
+/*
+ * Design tokens. Components read these variables and never hard-code colours,
+ * so switching [data-theme] on <html> restyles the whole site.
+ */
+:root {
+  /* Typography */
+  --font-body: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Lobster', cursive;
+
+  /* Layout */
+  --header-height: 4rem;
+  --rail-width: 4.5rem;
+  --nav-width: 12rem;
+  --content-width: 72rem;
+
+  /* Shape */
+  --radius-sm: 0.6rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+
+  /* Motion */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration: 0.3s;
+}
+
+/* Dark is the default; the inline script in index.html sets data-theme. */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #131419;
+  --text: #c9d3da;
+  --text-muted: #8fa3b0;
+  --accent: #5b9de0;
+  --highlight: #ff6b81;
+  --success: #5fd0a0;
+  --focus: #8bbcf0;
+
+  --shadow-light: rgb(255 255 255 / 0.05);
+  --shadow-dark: rgb(0 0 0 / 0.5);
+  --shadow-raised: -5px -5px 10px var(--shadow-light), 5px 5px 10px var(--shadow-dark);
+  --shadow-inset: inset -5px -5px 10px var(--shadow-light), inset 5px 5px 10px var(--shadow-dark);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #ebecf0;
+  --text: #25323a;
+  --text-muted: #4a5c67;
+  --accent: #2563a8;
+  --highlight: #c01c3d;
+  --success: #17794f;
+  --focus: #1a4f8c;
+
+  --shadow-light: #ffffff;
+  --shadow-dark: #90a4ae;
+  --shadow-raised: -5px -5px 10px var(--shadow-light), 5px 5px 10px var(--shadow-dark);
+  --shadow-inset: inset -5px -5px 10px var(--shadow-light), inset 5px 5px 10px var(--shadow-dark);
+}

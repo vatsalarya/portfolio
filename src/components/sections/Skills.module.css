@@ -1,0 +1,89 @@
+.section {
+  min-height: 100svh;
+  padding: 4rem 1.5rem;
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  box-shadow: var(--shadow-raised);
+  transition: transform var(--duration) var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* The featured card stands out on wide screens, where cards sit in one row. */
+@media (min-width: 80rem) {
+  .card[data-featured='true'] {
+    transform: scale(1.06);
+  }
+
+  .card[data-featured='true']:hover {
+    transform: scale(1.06) translateY(-4px);
+  }
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-raised);
+}
+
+.logo img {
+  width: auto;
+  height: 5rem;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.description {
+  flex: 1;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-inset);
+  color: var(--text);
+}
+
+.level {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.35;
+}
+
+.dot[data-filled='true'] {
+  background: var(--accent);
+  opacity: 1;
+}

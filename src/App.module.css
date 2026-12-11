@@ -1,0 +1,6 @@
+/* On wide screens the icon rail sits beside the content. */
+@media (min-width: 45rem) {
+  .main {
+    padding-inline-start: var(--rail-width);
+  }
+}

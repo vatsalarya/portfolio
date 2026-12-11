@@ -1,0 +1,4 @@
+# Normalise line endings so Windows checkouts stop showing every file as modified.
+* text=auto eol=lf
+*.pdf binary
+*.png binary

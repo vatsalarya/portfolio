@@ -1,0 +1,33 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.6rem 1.5rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--accent);
+  box-shadow: var(--shadow-raised);
+  font: 500 1rem/1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    box-shadow var(--duration) var(--ease),
+    background-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.button:hover {
+  box-shadow: var(--shadow-inset);
+}
+
+.button:active {
+  box-shadow: var(--shadow-inset);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

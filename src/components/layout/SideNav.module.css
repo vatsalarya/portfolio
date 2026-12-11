@@ -1,0 +1,127 @@
+/* One component, two modes: an icon rail on wide screens that widens to show
+   labels when open, and an off-canvas drawer on small screens. */
+
+.nav {
+  position: fixed;
+  top: var(--header-height);
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+  width: var(--rail-width);
+  padding: 1rem 0.5rem;
+  overflow: hidden auto;
+  background: var(--bg);
+  transition:
+    width var(--duration) var(--ease),
+    transform var(--duration) var(--ease),
+    visibility 0s,
+    background-color var(--duration) var(--ease);
+}
+
+.nav[data-open='true'] {
+  width: var(--nav-width);
+  box-shadow: var(--shadow-raised);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--accent);
+  font: 500 1rem/1.2 var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration) var(--ease);
+}
+
+.item:hover {
+  box-shadow: var(--shadow-inset);
+}
+
+.themeToggle {
+  box-shadow: var(--shadow-raised);
+}
+
+.themeToggle:hover {
+  box-shadow: var(--shadow-inset);
+}
+
+.icon {
+  flex: none;
+  font-size: 1.5rem;
+}
+
+/* Collapsed: the label stays in the accessibility tree but takes no space. */
+.label {
+  max-inline-size: 0;
+  margin-inline-start: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-inline-size var(--duration) var(--ease),
+    margin-inline-start var(--duration) var(--ease),
+    opacity var(--duration) var(--ease);
+}
+
+.nav[data-open='true'] .label {
+  max-inline-size: 8rem;
+  margin-inline-start: 0.9rem;
+  opacity: 1;
+}
+
+.backdrop {
+  display: none;
+}
+
+@media (max-width: 44.99rem) {
+  .nav {
+    width: var(--nav-width);
+    transform: translateX(-100%);
+    visibility: hidden;
+    /* Keep it visible until the slide-out finishes. */
+    transition:
+      transform var(--duration) var(--ease),
+      visibility 0s var(--duration),
+      background-color var(--duration) var(--ease);
+  }
+
+  .nav[data-open='true'] {
+    transform: none;
+    visibility: visible;
+    transition:
+      transform var(--duration) var(--ease),
+      visibility 0s,
+      background-color var(--duration) var(--ease);
+  }
+
+  .label {
+    max-inline-size: 8rem;
+    margin-inline-start: 0.9rem;
+    opacity: 1;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: var(--header-height) 0 0 0;
+    z-index: 20;
+    background: rgb(0 0 0 / 0.5);
+  }
+}

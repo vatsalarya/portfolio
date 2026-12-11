@@ -1,8 +1,10 @@
-# Manifist for sap btp coockpit
+# Cloud Foundry manifest (SAP BTP cockpit). Deploy the production build:
+#   npm run build && cf push
 ---
 applications:
-- name: vatsal
-  path: build/
-  instances: 1
-  buildpack: staticfile_buildpack
-  memory: 256M 
+  - name: vatsal
+    path: dist/
+    instances: 1
+    buildpacks:
+      - staticfile_buildpack
+    memory: 256M
